@@ -706,8 +706,7 @@ resources:
         port: ((smtp-port-number))
         username: ((smtp-username))
         password: ((smtp-password))
-        ca_cert: ((smtp-certificate))
-      from: cloud-gov-no-reply@cloud.gov
+      from: ((smtp-from))
       to:
         - "cloud-gov-notifications@gsa.gov"
 

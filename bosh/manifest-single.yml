@@ -72,8 +72,8 @@ instance_groups:
         data:
           retention: 720h
         smtp:
-          from: cloud-gov-no-reply@cloud.gov
-          smarthost: ((terraform_outputs.production_smtp_private_ip)):25
+          from: ((smtp-from))
+          smarthost: ((smtp-host)):((smtp-port))
           auth_username: ((smtp-username))
           auth_password: ((smtp-password))
           require_tls: true
