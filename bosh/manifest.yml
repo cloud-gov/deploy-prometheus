@@ -50,10 +50,6 @@ instance_groups:
             name: update-certificates.sh
             contents: |
               #!/bin/bash
-              OUTDIR=/usr/local/share/ca-certificates/postfix
-              mkdir -p ${OUTDIR}
-              echo "((smtp-certificate))" > ${OUTDIR}/server.crt
-              /usr/sbin/update-ca-certificates
               /var/vcap/bosh/bin/monit restart alertmanager
           minute: '*/30'
           hour: '*'
@@ -75,8 +71,8 @@ instance_groups:
           email_configs:
           - to: ((cg-email-address))
         smtp:
-          from: cloud-gov-no-reply@cloud.gov
-          smarthost: ((terraform_outputs.production_smtp_private_ip)):25
+          from: ((smtp-from))
+          smarthost: ((smtp-host)):((smtp-port))
           auth_username: ((smtp-username))
           auth_password: ((smtp-password))
           require_tls: true
