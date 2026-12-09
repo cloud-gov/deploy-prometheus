@@ -387,5 +387,4 @@ variables:
   type: password
 - name: oauth-proxy-cookie-secret
   type: password
-- name: oauth-proxy-oidc-issuer-url
-  type: value
+
