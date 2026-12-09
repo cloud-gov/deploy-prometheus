@@ -298,8 +298,6 @@ jobs:
           - get: prometheus-config
             passed: [set-self]
             trigger: true
-          - get: common-staging
-            trigger: true
           - get: prometheus-release
             trigger: true
           - get: prometheus-release-src
@@ -328,7 +326,6 @@ jobs:
             - prometheus-config/bosh/opsfiles/cf_exporter.yml
           vars_files:
             - prometheus-config/bosh/varsfiles/staging.yml
-            - common-staging/staging-prometheus.yml
             - terraform-staging-yml/state.yml
     on_failure:
       put: slack
@@ -345,8 +342,6 @@ jobs:
       - in_parallel:
           - get: prometheus-config
             passed: [deploy-prometheus-staging]
-            trigger: true
-          - get: common-production
             trigger: true
           - get: prometheus-release
             passed: [deploy-prometheus-staging]
@@ -371,7 +366,6 @@ jobs:
             - prometheus-config/bosh/opsfiles/cf_exporter.yml
           vars_files:
             - prometheus-config/bosh/varsfiles/production.yml
-            - common-production/production-prometheus.yml
             - terraform-prod-yml/state.yml
     on_failure:
       put: slack
@@ -388,8 +382,6 @@ jobs:
       - in_parallel:
           - get: prometheus-config
             passed: [deploy-prometheus-staging]
-            trigger: true
-          - get: common-production
             trigger: true
           - get: prometheus-release
             passed: [deploy-prometheus-staging]
@@ -438,8 +430,6 @@ jobs:
           - get: prometheus-config
             passed: [deploy-prometheus-staging]
             trigger: true
-          - get: common-production
-            trigger: true
           - get: prometheus-release
             passed: [deploy-prometheus-staging]
             trigger: true
@@ -476,20 +466,6 @@ jobs:
           <$ATC_EXTERNAL_URL/teams/$BUILD_TEAM_NAME/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|View build details>
 
 resources:
-
-  - name: common-staging
-    type: s3-iam
-    source:
-      region_name: ((prometheus-staging-private-region))
-      bucket: ((prometheus-staging-private-bucket))
-      versioned_file: staging-prometheus.yml
-
-  - name: common-production
-    type: s3-iam
-    source:
-      region_name: ((prometheus-production-private-region))
-      bucket: ((prometheus-production-private-bucket))
-      versioned_file: production-prometheus.yml
 
   - name: prometheus-release
     type: github-release-alt

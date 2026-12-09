@@ -81,7 +81,7 @@
         bosh_exporter:
           bosh:
             url: ((tooling-bosh-url))
-            ca_cert: ((bosh-ca-cert))
+            ca_cert: ((tooling-bosh-ca-cert))
             uaa:
               url: ((tooling-bosh-url)):8443
               client_id: ((tooling-bosh-client-id))
